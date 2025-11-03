@@ -1,0 +1,35 @@
+{
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "properties": { "name": "Maharashtra" },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [[
+            [73.5, 19.0], [74.0, 18.5], [75.0, 19.5], [74.5, 20.0], [73.5, 19.0]
+          ]]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": { "name": "Andhra Pradesh" },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [[
+            [80.0, 15.0], [81.0, 14.5], [82.0, 15.5], [81.5, 16.0], [80.0, 15.0]
+          ]]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": { "name": "Assam" },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [[
+            [91.5, 26.0], [92.0, 25.5], [93.0, 26.5], [92.5, 27.0], [91.5, 26.0]
+          ]]
+        }
+      }
+    ]
+  }

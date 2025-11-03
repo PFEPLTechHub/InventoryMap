@@ -1,0 +1,89 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+.app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.app-container h1 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+#map {
+  height: 600px;
+  width: 100%;
+  background-color: #f0f0f0; /* Plain gray background for minimalist map */
+}
+
+/* Map View Toggle Buttons */
+.view-btn {
+  background-color: #0078A8;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.3s;
+}
+
+.view-btn:hover {
+  background-color: #005d82;
+}
+
+.active-view-btn {
+  background-color: #005d82;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 4px;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+}
+
+/* State Labels */
+.state-label {
+  background: none !important;
+  border: none !important;
+  font-size: 11px;
+  font-weight: bold;
+  text-align: center;
+  pointer-events: none;
+  z-index: 500 !important;
+}
+
+.state-label.eastern-state {
+  font-size: 9px; /* Smaller font for eastern states */
+}
+
+.state-label.map-view {
+  color: #333;
+  text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.8);
+}
+
+.state-label.satellite-view {
+  color: #ffffff;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.8);
+}
+
+.state-label div {
+  white-space: nowrap;
+}
+
+/* Project Markers */
+.project-marker {
+  z-index: 1000 !important;
+}
+
+.project-marker:hover {
+  z-index: 1100 !important;
+}

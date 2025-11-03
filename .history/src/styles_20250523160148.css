@@ -1,0 +1,279 @@
+/* Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', Arial, sans-serif;
+  color: #2d2d2d;
+  background-color: #f8f5f0; /* Subtle beige background */
+  line-height: 1.6;
+}
+
+/* App Container */
+.app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* Fullscreen Mode */
+.app-container.fullscreen-mode {
+  max-width: 100vw;
+  width: 100vw;
+  height: 100vh;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+/* Hide header in fullscreen */
+.app-container.fullscreen-mode h1 {
+  display: none;
+}
+
+/* Header */
+.app-container h1 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  text-align: center;
+  color: #1a1a1a;
+  margin: 0 auto 2.5rem auto;
+  letter-spacing: -0.02em;
+  background: linear-gradient(90deg, #0078A8, #005d82);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.5rem;
+}
+
+.app-container h1::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50%;
+  height: 2px;
+  background: linear-gradient(90deg, #0078A8, #005d82);
+}
+
+/* Map Section */
+.map-section {
+  display: flex;
+  align-items: center; /* Vertically center map and buttons */
+  gap: 2rem; /* Increased gap for better spacing */
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+/* Fullscreen Mode for Map Section */
+.app-container.fullscreen-mode .map-section {
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+
+.map-container {
+  width: 100%;
+  max-width: 1000px;
+  height: 500px; /* Default height */
+}
+
+/* Fullscreen Mode for Map Container */
+.app-container.fullscreen-mode .map-container {
+  max-width: 100vw;
+  width: 100vw;
+  height: 100vh;
+}
+
+.map-container .leaflet-container {
+  width: 100%;
+  height: 100%;
+  border: 1px solid #d0d0d0;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  background-color: #f0f0f0; /* Plain gray background for minimalist map */
+}
+
+/* Toggle Buttons */
+.toggle-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  justify-content: center; /* Center buttons vertically */
+}
+
+/* Hide toggle buttons in fullscreen */
+.app-container.fullscreen-mode .toggle-buttons {
+  display: none;
+}
+
+.view-btn, .active-view-btn {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start; /* Left-align icon and text */
+  gap: 0.5rem; /* Space between icon and text */
+  background-color: #0078A8;
+  color: white;
+  border: none;
+  padding: 0.75rem 1rem; /* Increased padding for better touch area */
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background-color 0.3s ease, transform 0.1s ease;
+  width: 140px; /* Fixed width for uniformity */
+  text-align: left; /* Ensure text alignment */
+}
+
+.view-btn:hover, .active-view-btn:hover {
+  background-color: #005d82;
+  transform: translateY(-1px);
+}
+
+.active-view-btn {
+  background-color: #005d82;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.button-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0; /* Prevent icon from shrinking */
+}
+
+/* Ensure text aligns consistently */
+.view-btn span, .active-view-btn span {
+  flex-grow: 1; /* Ensure text takes up remaining space */
+}
+
+/* State Labels */
+.state-label {
+  background: none !important;
+  border: none !important;
+  font-size: 11px;
+  font-weight: bold;
+  text-align: center;
+  pointer-events: none;
+  z-index: 500 !important;
+}
+
+.state-label.eastern-state {
+  font-size: 9px; /* Smaller font for eastern states */
+}
+
+.state-label.map-view {
+  color: #333;
+  text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.8);
+}
+
+.state-label.satellite-view {
+  color: #ffffff;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.8);
+}
+
+.state-label div {
+  white-space: nowrap;
+}
+
+/* Project Markers */
+.project-marker {
+  z-index: 1000 !important;
+}
+
+.project-marker:hover {
+  z-index: 1100 !important;
+}
+
+/* Footer */
+.footer {
+  background-color: #fafafa;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  border-top: 1px solid #e0e0e0;
+  margin-top: 2rem;
+}
+
+/* Hide footer in fullscreen */
+.app-container.fullscreen-mode .footer {
+  display: none;
+}
+
+.attribution p {
+  font-size: 0.875rem;
+  color: #555;
+}
+
+.attribution a {
+  color: #0078A8;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.attribution a:hover {
+  color: #005d82;
+  text-decoration: underline;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .app-container {
+    padding: 1.5rem;
+  }
+
+  .map-section {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .map-container {
+    max-width: none;
+    height: 450px;
+  }
+
+  .toggle-buttons {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-container {
+    padding: 1rem;
+  }
+
+  .app-container h1 {
+    font-size: 1.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .map-container {
+    height: 400px;
+  }
+
+  .view-btn,
+  .active-view-btn {
+    padding: 0.75rem;
+    font-size: 0.85rem;
+    width: 120px;
+  }
+
+  .footer {
+    padding: 1rem;
+  }
+
+  .attribution p {
+    font-size: 0.8rem;
+  }
+}

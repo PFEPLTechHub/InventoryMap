@@ -1,0 +1,393 @@
+/* Custom Colors for Transaction Details Page */
+.transaction-details-page {
+  --inventory-primary-accent: #f0f0f0;
+  --inventory-secondary-accent: #e0e0e0;
+  --inventory-text: #333333;
+  --inventory-heading: #000000;
+  --inventory-bg: #ffffff;
+  --inventory-card-bg: #ffffff;
+  --inventory-border: 1px solid #e0e0e0;
+  --table-container-bg: #f8f9fa;
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  height: 100vh;
+  overflow-y: auto;
+  background-color: #f5f5f5;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+
+.transaction-details-page::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+.transaction-loading,
+.transaction-error {
+  margin: 40px auto;
+  padding: 20px 24px;
+  border-radius: 8px;
+  max-width: 480px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 1.05rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.transaction-loading {
+  background: #f8f9fa;
+  color: #333;
+}
+
+.transaction-error {
+  background: #fdecea;
+  color: #c0392b;
+  border: 1px solid rgba(192, 57, 43, 0.2);
+}
+
+/* Inventory Page Container */
+.transaction-details-page .inventory-page {
+  display: flex;
+  min-height: 100vh;
+  background: var(--inventory-bg);
+  color: var(--inventory-text);
+  font-family: Arial, sans-serif;
+}
+
+/* Main Content Area */
+.transaction-details-page .inventory-main {
+  flex: 1;
+  padding: 20px;
+  transition: margin-left 0.3s ease;
+}
+
+/* Header */
+.transaction-details-page .inventory-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+  position: relative;
+  padding: 0 20px;
+  min-height: 60px; /* Ensure consistent height for absolute positioning */
+}
+
+.transaction-details-page .back-button {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--inventory-text);
+  cursor: pointer;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.3s ease;
+  z-index: 1;
+}
+
+.transaction-details-page .back-button:hover {
+  color: var(--inventory-heading);
+}
+
+.transaction-details-page .back-button svg {
+  width: 24px;
+  height: 24px;
+}
+
+.transaction-details-page .title-with-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 0;
+}
+
+.transaction-details-page .inventory-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--inventory-heading);
+  text-align: center;
+}
+
+/* Main Content */
+.transaction-details-page .inventory-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Component 1: Basic Details (Book View) */
+.transaction-details-page .basic-details .book-view {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+  background: var(--inventory-card-bg);
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 15px;
+}
+
+.transaction-details-page .summary-table {
+  flex: 1;
+  padding: 8px;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+}
+
+.transaction-details-page .summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 0;
+  font-size: 13px;
+  color: var(--inventory-text);
+}
+
+.transaction-details-page .summary-row span:first-child {
+  font-weight: 600;
+  color: var(--inventory-heading);
+}
+
+.transaction-details-page .vertical-line {
+  width: 1px;
+  background-color: var(--inventory-border);
+  height: 100%;
+  margin: 0 15px;
+}
+
+/* Component 2: Progress Bar */
+.transaction-details-page .progress-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.transaction-details-page .progress-bar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 600px;
+  position: relative;
+}
+
+.transaction-details-page .progress-stage {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  position: relative;
+}
+
+.transaction-details-page .stage-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  width: 100%;
+}
+
+.transaction-details-page .stage-circle {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #555555;
+  color: var(--inventory-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.transaction-details-page .stage-circle.completed {
+  background: #28a745; /* Green for completed stages */
+  color: #ffffff;
+}
+
+.transaction-details-page .stage-label {
+  font-size: 12px;
+  color: var(--inventory-text);
+  margin-top: 5px;
+  text-align: center;
+  white-space: nowrap; /* Prevent wrapping of longer labels */
+}
+
+.transaction-details-page .progress-line {
+  flex: 1;
+  height: 2px;
+  background: #555555;
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  width: 100%;
+  z-index: 0;
+}
+
+.transaction-details-page .progress-line.completed {
+  background: #28a745; /* Green for completed lines */
+}
+
+/* Component 3: Items Table */
+.transaction-details-page .items-table-section {
+  width: 100%;
+  background: var(--table-container-bg);
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.transaction-details-page .items-table {
+  background: var(--inventory-card-bg);
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  overflow-x: auto;
+}
+
+.transaction-details-page .table-header {
+  display: flex;
+  background: var(--inventory-primary-accent);
+  border-radius: 8px;
+  padding: 10px 0;
+  font-weight: 600;
+  color: var(--inventory-heading);
+  margin-bottom: 8px;
+}
+
+.transaction-details-page .table-row {
+  display: flex;
+  background: var(--inventory-card-bg);
+  border-radius: 8px;
+  padding: 10px 0;
+  margin-bottom: 6px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: var(--inventory-border);
+}
+
+.transaction-details-page .table-row:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  background: #f8f8f8;
+}
+
+.transaction-details-page .table-cell {
+  flex: 1;
+  padding: 0 10px;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  color: var(--inventory-text);
+  min-width: 100px;
+}
+
+/* Specific Column Widths */
+.transaction-details-page .table-header .table-cell:nth-child(1),
+.transaction-details-page .table-row .table-cell:nth-child(1) {
+  flex: 0 0 50px;
+  min-width: 50px;
+}
+
+.transaction-details-page .table-header .table-cell:nth-child(2),
+.transaction-details-page .table-row .table-cell:nth-child(2) {
+  flex: 1;
+  min-width: 120px;
+}
+
+.transaction-details-page .table-header .table-cell:nth-child(3),
+.transaction-details-page .table-row .table-cell:nth-child(3) {
+  flex: 1;
+  min-width: 150px;
+}
+
+.transaction-details-page .table-header .table-cell:nth-child(4),
+.transaction-details-page .table-row .table-cell:nth-child(4) {
+  flex: 1;
+  min-width: 120px;
+}
+
+.transaction-details-page .table-header .table-cell:nth-child(5),
+.transaction-details-page .table-row .table-cell:nth-child(5) {
+  flex: 1;
+  min-width: 120px;
+}
+
+.transaction-details-page .table-header .table-cell:nth-child(6),
+.transaction-details-page .table-row .table-cell:nth-child(6) {
+  flex: 1;
+  min-width: 100px;
+}
+
+.transaction-details-page .table-header .table-cell:nth-child(7),
+.transaction-details-page .table-row .table-cell:nth-child(7) {
+  flex: 1;
+  min-width: 150px;
+}
+
+/* Transaction Navigation */
+.transaction-details-page .transaction-navigation {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+}
+
+.transaction-details-page .form-select {
+  padding: 6px 12px;
+  border: 1px solid var(--inventory-border);
+  border-radius: 6px;
+  background: var(--inventory-card-bg);
+  color: var(--inventory-text);
+  font-size: 14px;
+  cursor: pointer;
+  min-width: 120px;
+  outline: none;
+  transition: border-color 0.3s ease;
+  margin-right: 8px; /* Add space between select and navigation */
+}
+
+.transaction-details-page .form-select:hover {
+  border-color: var(--inventory-heading);
+}
+
+.transaction-details-page .nav-button {
+  background: none;
+  border: none;
+  padding: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--inventory-text);
+  transition: color 0.3s ease;
+}
+
+.transaction-details-page .nav-button:hover:not(:disabled) {
+  color: var(--inventory-heading);
+}
+
+.transaction-details-page .nav-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.transaction-details-page .page-indicator {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--inventory-text);
+  min-width: 40px;
+  text-align: center;
+  margin: 0 4px; /* Add small margin on both sides */
+}

@@ -1,0 +1,248 @@
+{
+    "projects": [
+      {
+        "name": "Damanganga Pinjal River",
+        "inventory": [
+          {"id": "DP001", "name": "Excavator", "make": "Caterpillar", "model": "CAT 320D"},
+          {"id": "DP002", "name": "Water Pump", "make": "Grundfos", "model": "CR 15-3"},
+          {"id": "DP003", "name": "Concrete Mixer", "make": "SANY", "model": "HBT6016C-5"}
+        ],
+        "transactions": [
+          {"sender": "Mumbai Warehouse", "receiver": "Nashik Site", "source": "MUMBAIHQ", "destination": "Damanganga Pinjal River", "date": "2025-03-15"},
+          {"sender": "Nashik Site", "receiver": "Ahmedabad Depot", "source": "Damanganga Pinjal River", "destination": "SOI GUJARAT", "date": "2025-04-02"}
+        ]
+      },
+      {
+        "name": "MUMBAIHQ",
+        "inventory": [
+          {"id": "MH001", "name": "Laptop", "make": "Dell", "model": "XPS 15"},
+          {"id": "MH002", "name": "Survey Drone", "make": "DJI", "model": "Mavic 2 Enterprise"},
+          {"id": "MH003", "name": "Printer", "make": "HP", "model": "LaserJet Pro"}
+        ],
+        "transactions": [
+          {"sender": "Mumbai Warehouse", "receiver": "Navi Mumbai Site", "source": "MUMBAIHQ", "destination": "NERUL SCIENCE PARK", "date": "2025-02-20"},
+          {"sender": "Mumbai Warehouse", "receiver": "Delhi Office", "source": "MUMBAIHQ", "destination": "NOIDA office", "date": "2025-04-10"}
+        ]
+      },
+      {
+        "name": "NERUL SCIENCE PARK",
+        "inventory": [
+          {"id": "NSP001", "name": "Microscope", "make": "Zeiss", "model": "Primo Star"},
+          {"id": "NSP002", "name": "Centrifuge", "make": "Eppendorf", "model": "5810 R"}
+        ],
+        "transactions": [
+          {"sender": "Navi Mumbai Site", "receiver": "Mumbai Warehouse", "source": "NERUL SCIENCE PARK", "destination": "MUMBAIHQ", "date": "2025-03-22"}
+        ]
+      },
+      {
+        "name": "Road Upgradation Project",
+        "inventory": [
+          {"id": "RUP001", "name": "Road Roller", "make": "Volvo", "model": "SD110"},
+          {"id": "RUP002", "name": "Asphalt Paver", "make": "Dynapac", "model": "F1000W"}
+        ],
+        "transactions": [
+          {"sender": "Chittoor Site", "receiver": "Chennai Depot", "source": "Road Upgradation Project", "destination": "Chennai Metro Rail", "date": "2025-04-05"}
+        ]
+      },
+      {
+        "name": "SOI ARUNACHAL",
+        "inventory": [
+          {"id": "SA001", "name": "Theodolite", "make": "Leica", "model": "TS16"},
+          {"id": "SA002", "name": "GPS Unit", "make": "Trimble", "model": "R10"}
+        ],
+        "transactions": [
+          {"sender": "Itanagar Office", "receiver": "Guwahati Office", "source": "SOI ARUNACHAL", "destination": "SOI ASSAM", "date": "2025-03-18"}
+        ]
+      },
+      {
+        "name": "SOI ASSAM",
+        "inventory": [
+          {"id": "SAS001", "name": "Total Station", "make": "Topcon", "model": "GTS-1002"},
+          {"id": "SAS002", "name": "Survey Tripod", "make": "Bosch", "model": "BT150"}
+        ],
+        "transactions": [
+          {"sender": "Guwahati Office", "receiver": "Agartala Office", "source": "SOI ASSAM", "destination": "SOI TRIPURA", "date": "2025-04-12"}
+        ]
+      },
+      {
+        "name": "Smart Cities Mission - Raipur",
+        "inventory": [
+          {"id": "SCMR001", "name": "Traffic Sensor", "make": "Siemens", "model": "Sitraffic"},
+          {"id": "SCMR002", "name": "CCTV Camera", "make": "Hikvision", "model": "DS-2CD2143G0-I"}
+        ],
+        "transactions": [
+          {"sender": "Raipur Site", "receiver": "Kolkata Site", "source": "Smart Cities Mission - Raipur", "destination": "Kolkata Metro Extension", "date": "2025-03-25"}
+        ]
+      },
+      {
+        "name": "NOIDA office",
+        "inventory": [
+          {"id": "NO001", "name": "Desktop PC", "make": "HP", "model": "EliteDesk 800"},
+          {"id": "NO002", "name": "Projector", "make": "Epson", "model": "EB-U05"}
+        ],
+        "transactions": [
+          {"sender": "Delhi Office", "receiver": "Lucknow Office", "source": "NOIDA office", "destination": "SOI UP", "date": "2025-04-15"}
+        ]
+      },
+      {
+        "name": "SOI GUJARAT",
+        "inventory": [
+          {"id": "SG001", "name": "Laser Scanner", "make": "Faro", "model": "Focus S70"},
+          {"id": "SG002", "name": "Survey Drone", "make": "DJI", "model": "Phantom 4 RTK"}
+        ],
+        "transactions": [
+          {"sender": "Ahmedabad Depot", "receiver": "Jaipur Site", "source": "SOI GUJARAT", "destination": "Trans-Rajasthan Highway", "date": "2025-03-30"}
+        ]
+      },
+      {
+        "name": "Atal Tunnel",
+        "inventory": [
+          {"id": "AT001", "name": "Drilling Machine", "make": "Sandvik", "model": "DX800"},
+          {"id": "AT002", "name": "Ventilation Fan", "make": "Systemair", "model": "KVR 500"}
+        ],
+        "transactions": [
+          {"sender": "Manali Site", "receiver": "Banihal Site", "source": "Atal Tunnel", "destination": "Banihal Road Tunnel", "date": "2025-04-01"}
+        ]
+      },
+      {
+        "name": "Banihal Road Tunnel",
+        "inventory": [
+          {"id": "BRT001", "name": "Tunneling Shield", "make": "Herrenknecht", "model": "S-300"},
+          {"id": "BRT002", "name": "Concrete Pump", "make": "Putzmeister", "model": "BSA 1409 D"}
+        ],
+        "transactions": [
+          {"sender": "Banihal Site", "receiver": "Rishikesh Site", "source": "Banihal Road Tunnel", "destination": "Char Dham Road", "date": "2025-04-03"}
+        ]
+      },
+      {
+        "name": "SSLR Karnataka",
+        "inventory": [
+          {"id": "SK001", "name": "Land Survey Kit", "make": "Sokkia", "model": "CX-105"},
+          {"id": "SK002", "name": "GIS Software License", "make": "Esri", "model": "ArcGIS Pro"}
+        ],
+        "transactions": [
+          {"sender": "Bengaluru Office", "receiver": "Chennai Depot", "source": "SSLR Karnataka", "destination": "Chennai Metro Rail", "date": "2025-03-28"}
+        ]
+      },
+      {
+        "name": "SOI KARNATAKA",
+        "inventory": [
+          {"id": "SIK001", "name": "Total Station", "make": "Leica", "model": "TS13"},
+          {"id": "SIK002", "name": "GPS Receiver", "make": "Garmin", "model": "GPSMAP 66s"}
+        ],
+        "transactions": [
+          {"sender": "Bengaluru Office", "receiver": "Kuthiran Site", "source": "SOI KARNATAKA", "destination": "Kuthiran Tunnel", "date": "2025-04-08"}
+        ]
+      },
+      {
+        "name": "Kuthiran Tunnel",
+        "inventory": [
+          {"id": "KT001", "name": "Rock Drill", "make": "Atlas Copco", "model": "Boomer M2C"},
+          {"id": "KT002", "name": "Safety Gear Kit", "make": "3M", "model": "PPE Set"}
+        ],
+        "transactions": [
+          {"sender": "Kuthiran Site", "receiver": "Kandili Site", "source": "Kuthiran Tunnel", "destination": "Kandili Tunnel", "date": "2025-04-06"}
+        ]
+      },
+      {
+        "name": "Rewa Sidhi Tunnel",
+        "inventory": [
+          {"id": "RST001", "name": "TBM Machine", "make": "Robbins", "model": "TBM 1230"},
+          {"id": "RST002", "name": "Lighting System", "make": "Philips", "model": "LED Tunnel Light"}
+        ],
+        "transactions": [
+          {"sender": "Rewa Site", "receiver": "Raipur Site", "source": "Rewa Sidhi Tunnel", "destination": "Smart Cities Mission - Raipur", "date": "2025-03-27"}
+        ]
+      },
+      {
+        "name": "Construction of Medical Skill Hub",
+        "inventory": [
+          {"id": "CMSH001", "name": "Medical Simulator", "make": "Laerdal", "model": "SimMan 3G"},
+          {"id": "CMSH002", "name": "Training Mannequin", "make": "Gaumard", "model": "HAL S3201"}
+        ],
+        "transactions": [
+          {"sender": "Tura Site", "receiver": "Guwahati Office", "source": "Construction of Medical Skill Hub", "destination": "SOI ASSAM", "date": "2025-04-09"}
+        ]
+      },
+      {
+        "name": "Kandili Tunnel",
+        "inventory": [
+          {"id": "KAT001", "name": "Excavator", "make": "Komatsu", "model": "PC210LC-11"},
+          {"id": "KAT002", "name": "Dynamite Kit", "make": "Orica", "model": "Dyno Nobel"}
+        ],
+        "transactions": [
+          {"sender": "Kandili Site", "receiver": "Kuthiran Site", "source": "Kandili Tunnel", "destination": "Kuthiran Tunnel", "date": "2025-04-07"}
+        ]
+      },
+      {
+        "name": "Trans-Rajasthan Highway",
+        "inventory": [
+          {"id": "TRH001", "name": "Grader", "make": "John Deere", "model": "672G"},
+          {"id": "TRH002", "name": "Bulldozer", "make": "Caterpillar", "model": "D6T"}
+        ],
+        "transactions": [
+          {"sender": "Jaipur Site", "receiver": "Ahmedabad Depot", "source": "Trans-Rajasthan Highway", "destination": "SOI GUJARAT", "date": "2025-03-31"}
+        ]
+      },
+      {
+        "name": "Theng Tunnel",
+        "inventory": [
+          {"id": "TT001", "name": "Ventilation System", "make": "Howden", "model": "Jet Fan 500"},
+          {"id": "TT002", "name": "Tunneling Rig", "make": "Sandvik", "model": "DT922i"}
+        ],
+        "transactions": [
+          {"sender": "Chungthang Site", "receiver": "Rishikesh Site", "source": "Theng Tunnel", "destination": "Char Dham Road", "date": "2025-04-04"}
+        ]
+      },
+      {
+        "name": "Chennai Metro Rail",
+        "inventory": [
+          {"id": "CMR001", "name": "Metro Coach", "make": "Alstom", "model": "Metropolis"},
+          {"id": "CMR002", "name": "Signaling System", "make": "Thales", "model": "SelTrac"}
+        ],
+        "transactions": [
+          {"sender": "Chennai Depot", "receiver": "Kolkata Site", "source": "Chennai Metro Rail", "destination": "Kolkata Metro Extension", "date": "2025-04-11"}
+        ]
+      },
+      {
+        "name": "SOI TRIPURA",
+        "inventory": [
+          {"id": "ST001", "name": "Survey Camera", "make": "Canon", "model": "EOS R5"},
+          {"id": "ST002", "name": "Tripod", "make": "Manfrotto", "model": "MT055XPRO3"}
+        ],
+        "transactions": [
+          {"sender": "Agartala Office", "receiver": "Guwahati Office", "source": "SOI TRIPURA", "destination": "SOI ASSAM", "date": "2025-04-13"}
+        ]
+      },
+      {
+        "name": "SOI UP",
+        "inventory": [
+          {"id": "SUP001", "name": "Leveling Instrument", "make": "Nikon", "model": "AC-2S"},
+          {"id": "SUP002", "name": "Survey Software", "make": "Autodesk", "model": "Civil 3D"}
+        ],
+        "transactions": [
+          {"sender": "Lucknow Office", "receiver": "Delhi Office", "source": "SOI UP", "destination": "NOIDA office", "date": "2025-04-14"}
+        ]
+      },
+      {
+        "name": "Char Dham Road",
+        "inventory": [
+          {"id": "CDR001", "name": "Paver Machine", "make": "Wirtgen", "model": "SP 64"},
+          {"id": "CDR002", "name": "Compactor", "make": "Hamm", "model": "3412"}
+        ],
+        "transactions": [
+          {"sender": "Rishikesh Site", "receiver": "Banihal Site", "source": "Char Dham Road", "destination": "Banihal Road Tunnel", "date": "2025-04-02"}
+        ]
+      },
+      {
+        "name": "Kolkata Metro Extension",
+        "inventory": [
+          {"id": "KME001", "name": "TBM Machine", "make": "Herrenknecht", "model": "S-500"},
+          {"id": "KME002", "name": "Metro Coach", "make": "BEML", "model": "RS-1"}
+        ],
+        "transactions": [
+          {"sender": "Kolkata Site", "receiver": "Chennai Depot", "source": "Kolkata Metro Extension", "destination": "Chennai Metro Rail", "date": "2025-04-10"}
+        ]
+      }
+    ]
+  }

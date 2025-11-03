@@ -1,0 +1,68 @@
+.transaction-arrow {
+  stroke-dasharray: 5, 10;
+  animation: dash 2s linear infinite;
+  stroke-width: 4;
+  opacity: 0.8;
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+
+.transaction-arrow:hover {
+  stroke-width: 6;
+  opacity: 1;
+  stroke-dasharray: 3, 6;
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -15;
+  }
+}
+
+.transaction-tooltip {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-size: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.transaction-tooltip strong {
+  color: #0078A8;
+  margin-right: 4px;
+}
+
+.transaction-tooltip .items-list {
+  margin-top: 4px;
+  padding-left: 12px;
+}
+
+.transaction-tooltip .items-list li {
+  margin: 2px 0;
+  color: #666;
+}
+
+/* Ensure tooltip is always on top */
+.leaflet-tooltip {
+  z-index: 1000 !important;
+  pointer-events: none !important;
+}
+
+/* Improve click precision */
+.leaflet-interactive {
+  cursor: pointer;
+  pointer-events: all !important;
+}
+
+/* Ensure the line is clickable */
+.leaflet-pane {
+  pointer-events: auto !important;
+}
+
+/* Make sure the path is clickable */
+.leaflet-path {
+  pointer-events: all !important;
+} 

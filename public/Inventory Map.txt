@@ -1,0 +1,27 @@
+A website which shows Geological Representation of India w.r.t Inventory Projects.
+
+1) Now the map should show only the states first with dots as to where the projects are then when the state is clicked , the state grows and shows all the projects inside their own cities . Now when I click a project node , a modal comes up and tells me the information i need about it.
+
+2) Toggle for Minimal, OSM, Satellite type of Maps.
+
+3) The Modal for Projects shows , two tabs , first Tab is 'Inventory' second tab is 'Transactions', third tab is "Employees".
+
+4) In fullscreen view, Custom Right-Click menu which is used for Switch base layer (Minimal, OSM, Satellite) Even hovering on them changes the map , so it looks cool from User POV , and then he can click to choose a view .Hovering on the buttons also change Map.
+
+5)Table elements for Project Modal:
+->Inventory : Category	Product ID	Name	Make	Model	Condition	Current Project	Current Owner	Handover Date
+->Transaction : Form No. E-way Bill	Source	Destination	Sender	Receiver	Date of Initiation
+->Employees : No. , Name, Inventory Count
+
+6) Add a button called Progress View . When Progress View is clicked , arrows appear from all the sender projects to the receiver projects , they supply inventory between projects too . Like how they show flights going from one airport to another , this shows all the transactions happening in the inventory and when that line is clicked , a modal opens up showing the in detail information about the transactions happening.
+
+7)Transaction Details Page - Details about the Transaction , Progress Bar , Items List .
+
+Category,Product,Name,Make,Model,Conditon, Current Owner,Handover Date
+--->Attribution :
+>> Leaflet
+This application uses Leaflet, an open-source JavaScript library for interactive maps, licensed under the BSD 2-Clause License.
+
+>> Natural Earth
+Dataset: ne_10m_admin_1_states_provinces
+Map data is provided by Natural Earth, which is in the public domain and free for commercial and non-commercial use.

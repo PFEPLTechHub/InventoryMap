@@ -1,0 +1,338 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', Arial, sans-serif;
+  color: #2d2d2d;
+  background-color: #f8f5f0; /* Subtle beige background */
+  line-height: 1.6;
+  margin: 0;
+  height: 100vh;
+  overflow: hidden; /* Prevent scrolling on body */
+}
+
+/* App Container */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* Ensure it takes the full viewport height */
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem; /* Reduced padding to save space */
+}
+
+/* Fullscreen Mode */
+.app-container.fullscreen-mode {
+  max-width: 100vw;
+  width: 100vw;
+  height: 100vh;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+/* Hide header in fullscreen */
+.app-container.fullscreen-mode h1 {
+  display: none;
+}
+
+/* Main Content */
+.main-content {
+  flex: 1; /* Take up remaining space to push footer to bottom */
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Center content vertically */
+}
+
+/* Header */
+.app-container h1 {
+  font-size: 2rem; /* Reduced font size to save space */
+  font-weight: 700;
+  text-align: center;
+  color: #1a1a1a;
+  margin: 0 auto 1rem auto; /* Reduced margin to save space */
+  letter-spacing: -0.02em;
+  background: linear-gradient(90deg, #0078A8, #005d82);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  position: relative;
+  padding-bottom: 0.5rem;
+  width: fit-content;
+}
+
+.app-container h1::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50%;
+  height: 2px;
+  background: linear-gradient(90deg, #0078A8, #005d82);
+}
+
+/* Map Section */
+.map-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem; /* Reduced gap to save space */
+  justify-content: center;
+}
+
+/* Fullscreen Mode for Map Section */
+.app-container.fullscreen-mode .map-section {
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+
+.map-container {
+  width: 100%;
+  max-width: 1000px;
+  height: 400px; /* Reduced height to fit within viewport */
+  position: relative; /* For positioning context menu */
+}
+
+/* Fullscreen Mode for Map Container */
+.app-container.fullscreen-mode .map-container {
+  max-width: 100vw;
+  width: 100vw;
+  height: 100vh;
+}
+
+.map-container .leaflet-container {
+  width: 100%;
+  height: 100%;
+  border: 1px solid #d0d0d0;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  background-color: #f0f0f0;
+}
+
+/* Toggle Buttons */
+.toggle-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem; /* Reduced gap to save space */
+  justify-content: center;
+}
+
+/* Hide toggle buttons in fullscreen */
+.app-container.fullscreen-mode .toggle-buttons {
+  display: none;
+}
+
+.view-btn, .active-view-btn {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  background-color: #0078A8;
+  color: white;
+  border: none;
+  padding: 0.5rem 0.75rem; /* Reduced padding to save space */
+  font-size: 0.85rem; /* Reduced font size */
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background-color 0.3s ease, transform 0.1s ease;
+  width: 120px; /* Reduced width to save space */
+  text-align: left;
+}
+
+.view-btn:hover, .active-view-btn:hover {
+  background-color: #005d82;
+  transform: translateY(-1px);
+}
+
+.active-view-btn {
+  background-color: #005d82;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.button-icon {
+  width: 18px; /* Reduced icon size */
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.view-btn span, .active-view-btn span {
+  flex-grow: 1;
+}
+
+/* State Labels */
+.state-label {
+  background: none !important;
+  border: none !important;
+  font-size: 10px; /* Reduced font size to fit better */
+  font-weight: bold;
+  text-align: center;
+  pointer-events: none;
+  z-index: 500 !important;
+}
+
+.state-label.eastern-state {
+  font-size: 8px; /* Reduced further for eastern states */
+}
+
+.state-label.map-view {
+  color: #333;
+  text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.8);
+}
+
+.state-label.satellite-view {
+  color: #ffffff;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.8);
+}
+
+.state-label div {
+  white-space: nowrap;
+}
+
+/* Project Markers */
+.project-marker {
+  z-index: 1000 !important;
+}
+
+.project-marker:hover {
+  z-index: 1100 !important;
+}
+
+/* Custom Context Menu */
+.context-menu {
+  position: fixed;
+  background-color: #fff;
+  border: 1px solid #d0d0d0;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 2000; /* Above map elements */
+  min-width: 120px;
+}
+
+.context-menu-item {
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  color: #2d2d2d;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.context-menu-item:hover {
+  background-color: #0078A8;
+  color: #fff;
+}
+
+/* Footer */
+.footer {
+  background-color: #fafafa;
+  padding: 0.5rem; /* Reduced padding to save space */
+  text-align: center;
+  border-top: 1px solid #e0e0e0;
+}
+
+/* Hide footer in fullscreen */
+.app-container.fullscreen-mode .footer {
+  display: none;
+}
+
+.attribution p {
+  font-size: 0.65rem; /* Reduced font size for footer */
+  color: #666;
+  line-height: 1.4;
+  margin: 0; /* Remove default margin */
+}
+
+.attribution a {
+  color: #0078A8;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.attribution a:hover {
+  color: #005d82;
+  text-decoration: underline;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .app-container {
+    padding: 0.75rem;
+  }
+
+  .map-section {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .map-container {
+    max-width: none;
+    height: 350px; /* Further reduced height for smaller screens */
+  }
+
+  .toggle-buttons {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-container {
+    padding: 0.5rem;
+  }
+
+  .app-container h1 {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .map-container {
+    height: 300px; /* Further reduced for mobile */
+  }
+
+  .view-btn,
+  .active-view-btn {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.8rem;
+    width: 100px;
+  }
+
+  .button-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .footer {
+    padding: 0.4rem;
+  }
+
+  .attribution p {
+    font-size: 0.6rem;
+  }
+
+  .state-label {
+    font-size: 9px;
+  }
+
+  .state-label.eastern-state {
+    font-size: 7px;
+  }
+
+  .context-menu {
+    min-width: 100px;
+  }
+
+  .context-menu-item {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+  }
+}
